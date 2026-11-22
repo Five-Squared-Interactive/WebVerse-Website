@@ -1,0 +1,12 @@
+{
+  "signIn": {
+    "issuer": "https://tjqrpmlrmridzpmtknfb.supabase.co/auth/v1",
+    "clientId": "1af248a9-99ae-4c65-b795-4acd8caff108"
+  },
+  "publish": {
+    "endpoint": "https://worlds.worldhub.me"
+  },
+  "rooms": {
+    "address": "wss://sync.worldhub.me/"
+  }
+}

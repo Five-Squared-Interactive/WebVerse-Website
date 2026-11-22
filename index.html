@@ -1,199 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <link rel="icon" href="images/webverse-icon.png">
-  <title>WebVerse - Explore Worlds Like Websites</title>
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- AOS Animation CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-
-  <style>
-    body {
-      background: #0e1117;
-      color: #eee;
-      font-family: 'Segoe UI', sans-serif;
-      scroll-behavior: smooth;
-    }
-    .hero {
-      padding: 1rem 1rem;
-      text-align: center;
-    }
-    .cta-buttons button {
-      margin: 0.5rem;
-    }
-    .tech-card {
-      background: #1c1f26;
-      border-radius: 8px;
-      padding: 1.5rem;
-      height: 100%;
-      transition: transform 0.3s ease;
-    }
-    .tech-card:hover {
-      transform: scale(1.02);
-    }
-    .linkable {
-      color: #00c8ff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    footer {
-      border-top: 1px solid #333;
-      padding: 2rem;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-
-<!-- 🪐 HERO SECTION -->
-<section class="hero" data-aos="fade-up">
-  <h1 class="display-4 text-info"><a href="index.html"><img src="images/WVLogo.png" width="379" /></a></h1>
-  <p class="lead">Explore Worlds Like Websites.</p>
-  <img 
-    src="images/WVPromo.gif" 
-    alt="Preview of WebVerse in action" 
-    class="img-fluid rounded shadow" 
-    style="max-width: 50%; height: auto;"
-  />
-  <p>Free and Open Source explorer for persistent, remixable 3D environments.</p>
-  <div class="cta-buttons">
-    <button class="btn btn-info text-dark" onclick="scrollToElement('try')">⭳ Get WebVerse</button>
-    <button class="btn btn-outline-info" onclick="scrollToElement('try')">🌐 Try WebVerse Online</button>
-    <button class="btn btn-secondary" onclick="window.location='https://github.com/Five-Squared-Interactive/WebWideWorlds/blob/main/docs/README.md'">📚 Learn More</button>
-  </div>
-</section>
-
-<!-- 🔍 WHAT IS WEBVERSE -->
-<section class="container py-5 text-center" data-aos="fade-up">
-  <h2 class="text-info">🔍 What Is WebVerse?</h2>
-  <p>WebVerse is the front end of the Web Wide Worlds framework—a tool for jumping between remixable, persistent 3D places using nothing but the web.</p>
-  <div class="row text-center">
-    <div class="col-md-4" data-aos="fade-up">
-      <div class="tech-card">🪄 <strong>Easy</strong><br>Build your own world in just minutes and share it with anyone!</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="data:," />
+    <title>WebVerse</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #101014;
+      }
+      #renderCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        outline: none;
+      }
+      /* Story 4.1 — instant inline splash (critical CSS; paints before the
+         runtime chunk arrives). The runtime feedback surface ADOPTS this
+         container (same node) for the loading overlay + error card. Themeable
+         via the --webverse-feedback-* custom properties (the default surface
+         is private/swappable — embedders opt out — so the webverse- naming is
+         the allowed implementation-identifier exception, like the log prefix). */
+      #webverse-feedback {
+        position: fixed;
+        inset: 0;
+        z-index: 10; /* below the debug HUD (20) */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: var(--webverse-feedback-bg, #101014);
+        color: var(--webverse-feedback-fg, #dfe3ea);
+        font: 14px/1.5 system-ui, sans-serif;
+        text-align: center;
+        pointer-events: none; /* never eat canvas input; buttons re-enable */
+      }
+      #webverse-feedback[data-webverse-feedback-state='hidden'] {
+        display: none;
+      }
+      #webverse-feedback .webverse-feedback-spinner {
+        width: 24px;
+        height: 24px;
+        border: 3px solid rgba(223, 227, 234, 0.25);
+        border-top-color: var(--webverse-feedback-accent, #7aa2ff);
+        border-radius: 50%;
+        animation: webverse-feedback-spin 0.9s linear infinite;
+      }
+      @keyframes webverse-feedback-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      #webverse-feedback button {
+        pointer-events: auto;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--webverse-feedback-fg, #dfe3ea);
+        border-radius: 4px;
+        padding: 6px 16px;
+        cursor: pointer;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CjWdwSIi.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-hePW80VL.js">
+    <link rel="modulepreload" crossorigin href="./assets/performanceConfigurator-UtxC_Odd.js">
+    <link rel="modulepreload" crossorigin href="./assets/observable.pure-BmPG9gPP.js">
+    <link rel="modulepreload" crossorigin href="./assets/engineStore-BfWggCZa.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.scalar.functions-BoB7CvbQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/typeStore-Cu_sj2zM.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.vector.pure-fvrN3Uzg.js">
+    <link rel="modulepreload" crossorigin href="./assets/shaderStore-D-XQlhUT.js">
+    <link rel="modulepreload" crossorigin href="./assets/vertexColorMixing-CLFsEsyT.js">
+    <link rel="modulepreload" crossorigin href="./assets/sceneUboDeclaration-B5VhSG0v.js">
+    <link rel="modulepreload" crossorigin href="./assets/meshUboDeclaration-BmNu2KU_.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultUboDeclaration-C53xcSdv.js">
+    <link rel="modulepreload" crossorigin href="./assets/helperFunctions-BXbvU0Ia.js">
+    <link rel="modulepreload" crossorigin href="./assets/mainUVVaryingDeclaration-BBamQlxR.js">
+    <link rel="modulepreload" crossorigin href="./assets/logDepthDeclaration-3gXGtHbI.js">
+    <link rel="modulepreload" crossorigin href="./assets/oitFragment-BYDkS-ga.js">
+    <link rel="modulepreload" crossorigin href="./assets/shadowsFragmentFunctions-CXgXm7dh.js">
+    <link rel="modulepreload" crossorigin href="./assets/lightFragment-CCmNhay_.js">
+    <link rel="modulepreload" crossorigin href="./assets/samplerFragmentDeclaration-3yaLawFX.js">
+    <link rel="modulepreload" crossorigin href="./assets/tools.functions-CqW-SPU8.js">
+    <link rel="modulepreload" crossorigin href="./assets/logger-CuBYPcDK.js">
+    <link rel="modulepreload" crossorigin href="./assets/domManagement-BqltO0ki.js">
+    <link rel="modulepreload" crossorigin href="./assets/devTools-Bh3wKyVb.js">
+    <link rel="modulepreload" crossorigin href="./assets/shaderProcessor-6ig155yw.js">
+    <link rel="modulepreload" crossorigin href="./assets/timingTools-DJ40Zbjg.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionDate-Uyb-ubD0.js">
+    <link rel="modulepreload" crossorigin href="./assets/effect.pure-CYUuPRVT.js">
+    <link rel="modulepreload" crossorigin href="./assets/internalTexture-BAAzY2db.js">
+    <link rel="modulepreload" crossorigin href="./assets/abstractEngine.pure-BmhhcQK0.js">
+    <link rel="modulepreload" crossorigin href="./assets/thinEngine.pure-AT75eKXw.js">
+    <link rel="modulepreload" crossorigin href="./assets/decorators-C_ra_8EP.js">
+    <link rel="modulepreload" crossorigin href="./assets/smartArray-BRfcgNbX.js">
+    <link rel="modulepreload" crossorigin href="./assets/webRequest-dqz0dHXK.js">
+    <link rel="modulepreload" crossorigin href="./assets/halfFloat-Ce77JD5z.js">
+    <link rel="modulepreload" crossorigin href="./assets/bufferUtils-q0fDaU_r.js">
+    <link rel="modulepreload" crossorigin href="./assets/fileTools.pure-C6eimILT.js">
+    <link rel="modulepreload" crossorigin href="./assets/instantiationTools-1WO2H_H6.js">
+    <link rel="modulepreload" crossorigin href="./assets/guid-BXdVC_j_.js">
+    <link rel="modulepreload" crossorigin href="./assets/tools.pure-B1OBNFID.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.color.pure-HuMj10qI.js">
+    <link rel="modulepreload" crossorigin href="./assets/decorators.serialization-DKfdsw1x.js">
+    <link rel="modulepreload" crossorigin href="./assets/imageProcessingConfiguration.pure-Bsg8B6jZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/uniformBuffer-Bp30X9fY.js">
+    <link rel="modulepreload" crossorigin href="./assets/buffer.pure-B9PujaVE.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.plane-AVigh-My.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.frustum-W9T6XWut.js">
+    <link rel="modulepreload" crossorigin href="./assets/renderingManager-BLBR7SGB.js">
+    <link rel="modulepreload" crossorigin href="./assets/sceneComponent-BJDthpAO.js">
+    <link rel="modulepreload" crossorigin href="./assets/pointerEvents-BaAbMMbu.js">
+    <link rel="modulepreload" crossorigin href="./assets/keyboardEvents-CGYiptFb.js">
+    <link rel="modulepreload" crossorigin href="./assets/perfCounter-CRcs6GOv.js">
+    <link rel="modulepreload" crossorigin href="./assets/lightConstants-DEt5a_Bl.js">
+    <link rel="modulepreload" crossorigin href="./assets/scene.pure-B2KY2W5y.js">
+    <link rel="modulepreload" crossorigin href="./assets/drawWrapper-ejx5f7ki.js">
+    <link rel="modulepreload" crossorigin href="./assets/material.pure-C04uRV7H.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-HclGiUj8.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.size-BHZaDYSv.js">
+    <link rel="modulepreload" crossorigin href="./assets/baseTexture.pure-D6W7skrN.js">
+    <link rel="modulepreload" crossorigin href="./assets/compatibilityOptions-LFsOr3TN.js">
+    <link rel="modulepreload" crossorigin href="./assets/texture.pure-1CFFpn12.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.axis-CZ4XGrud.js">
+    <link rel="modulepreload" crossorigin href="./assets/math.viewport-Cp0w6PSE.js">
+    <link rel="modulepreload" crossorigin href="./assets/abstractEngine.renderPass.pure-84iYTj5m.js">
+    <link rel="modulepreload" crossorigin href="./assets/node-CjDJFNE0.js">
+    <link rel="modulepreload" crossorigin href="./assets/mesh.pure-Cqm_3rXj.js">
+    <link rel="modulepreload" crossorigin href="./assets/sphericalPolynomial.pure-BGQfluqi.js">
+    <link rel="modulepreload" crossorigin href="./assets/effectRenderer.pure-9NGiUN4P.js">
+    <link rel="modulepreload" crossorigin href="./assets/postProcess.pure-BL5YG0qf.js">
+    <link rel="modulepreload" crossorigin href="./assets/abstractEngine.texture.pure-NuknKzFQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/textureLoaderManager-Buq7CpKm.js">
+    <link rel="modulepreload" crossorigin href="./assets/light-DI5LwwnI.js">
+  </head>
+  <body>
+    <!-- tabindex + focus-on-load: keyboard listeners must not lose to DevTools focus (lessons-learned §8) -->
+    <canvas id="renderCanvas" tabindex="0"></canvas>
+    <!-- Story 4.1 — inline splash: shows BEFORE any JS (no blank-white gap on
+         the self-boot path); the runtime takes over this exact container. -->
+    <div id="webverse-feedback" data-webverse-feedback-state="splash" role="status" aria-live="polite">
+      <div class="webverse-feedback-spinner" aria-hidden="true"></div>
+      <p>Loading&#8230;</p>
     </div>
-    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-      <div class="tech-card">🔓 <strong>Always Available</strong><br>Go into Web Wide Worlds anytime! It doesn't matter where you are or on what device.</div>
-    </div>
-    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-      <div class="tech-card">🕸️ <strong>Decentralized</strong><br>No one owns Web Wide Worlds! You control what you create.</div>
-    </div>
-  </div>
-</section>
-
-<!-- 📦 TRY SECTION -->
-<section class="container py-5 text-center" data-aos="fade-up" id="try">
-  <h2 class="text-info text-center">▶️ Try WebVerse Now!</h2>
-  <p>Get started in Web Wide Worlds right in your browser, or download it onto your device.</p>
-  <div class="row gy-4 mt-4">
-    <div class="col-md-6">
-      <div class="tech-card text-center">
-        <i class="bi bi-download"></i>
-        <h4>Try WebVerse Lite Instantly:</h4>
-        <p>Run WebVerse Lite right in your browser. Works on PC, Mac, Linux, iOS, Android, and more!</p>
-        <a href="webverseapp.html" class="btn btn-info text-dark mt-2">WebVerse Lite</a>
-      </div>
-    </div>
-    <div class="col-md-6">
-      <div class="tech-card text-center">
-        <i class="bi bi-file-earmark-code"></i>
-        <h4>Install WebVerse on Your Device:</h4>
-        <p>Get fully-featured WebVerse for free! Runs in desktop and VR modes. Current platforms: Windows.</p>
-        <a href="https://github.com/Five-Squared-Interactive/WebVerse/releases" class="btn btn-outline-info mt-2">Install WebVerse</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 🛠 TECHNOLOGY STACK -->
-<section class="container py-5" data-aos="fade-up">
-  <h2 class="text-info text-center">🛠 Technology Stack</h2>
-  <div class="row gy-4">
-    <div class="col-md-6 col-lg-3" data-aos="fade-up">
-      <div class="tech-card">
-        <i class="bi bi-bricks"></i>
-        <h4>WebVerse</h4>
-        <p>The World Browser: Your portal to expansive digital worlds.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-      <div class="tech-card">
-        <i class="bi bi-code-slash"></i>
-        <h4>WorldHub</h4>
-        <p>All-In-One place to explore, create, and share worlds.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-      <div class="tech-card">
-        <i class="bi bi-diagram-3"></i>
-        <h4>VEML</h4>
-        <p>Simple language for describing worlds: like HTML, but in 3D.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-      <div class="tech-card">
-        <i class="bi bi-globe"></i>
-        <h4>WorldOS</h4>
-        <p>Modular server framework for shared, flexible, and scalable worlds.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- 🏙 FEATURED WORLD -->
-<section class="container py-5" data-aos="zoom-in">
-  <h2 class="text-info text-center">🏙 Featured World: Aurelia</h2>
-  <p class="text-center"><strong>Aurelia</strong> is the first planet-scale world in Web Wide Worlds—an entire planet in which you can explore, build, and meet others.</p>
-  <p class="text-center">
-    <a href="https://aurelia.worldhub.me:3000/enter-lite.html" class="linkable">🔗 Visit Aurelia</a>
-  </p>
-</section>
-
-<!-- 💬 COMMUNITY INVITE -->
-<section class="container py-5 text-center" data-aos="fade-up">
-  <h2 class="text-info">💬 Join the Community</h2>
-  <ul class="list-unstyled">
-    <li><img src="images/discordIcon.png" width="20px" /> <a href="https://discord.gg/nFHsWQt6" class="linkable">Web Wide Worlds Discord</a></li>
-    <!--<li><img src="images/mediumIcon.png" width="20px" /> <a href="https://medium.com/@dbaker5525" class="linkable">Follow on Medium</a></li>-->
-    <li><img src="images/githubIcon.png" width="20px" /> <a href="https://github.com/Five-Squared-Interactive" class="linkable">GitHub Repositories</a></li>
-    <!--<li><img src="images/youtubeIcon.png" width="20px" /> <a href="https://www.youtube.com/@fivesquaredinteractive" class="linkable">Subscribe for Updates</a></li>-->
-  </ul>
-</section>
-
-<!-- Footer -->
-<footer>
-  <p>Built by independent creators. Powered by open tools.</p>
-  <p>© 2025 <a href="https://fivesqd.com">Five Squared Interactive</a>. All rights reserved. | <a href="https://github.com/Five-Squared-Interactive">GitHub</a> | <a href="https://github.com/Five-Squared-Interactive/WebWideWorlds/blob/main/docs/README.md">Docs</a> | <a href="privacypolicy.html">Privacy Policy</a> | <a href="termsofservice.html">Terms of Use</a></p>
-</footer>
-
-<!-- Bootstrap + AOS Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<script>
-  AOS.init();
-  function visitWorld() {
-    window.location.href = 'worldwide://aurelia.city'; // Replace with real world URL
-  }
-  function buildWorld() {
-    alert("Launching MetaWorld editor..."); // Replace with real link
-  }
-  function learnMore() {
-    window.location.href = '/about-webverse.html'; // Replace with About page
-  }
-
-  function scrollToElement(elementId) {
-    const targetElement = document.getElementById(elementId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' }); // Use scrollIntoView() for smooth scrolling
-    }
-  }
-</script>
-
-</body>
+  </body>
 </html>
