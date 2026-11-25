@@ -1,0 +1,2 @@
+async function e(e){try{return(await e.fetch(new URL(`blender-runtime/manifest.json`,e.location.href).href,{cache:`no-store`})).ok}catch{return!1}}export{e as blenderHere};
+//# sourceMappingURL=blendChunk-Bq3oCQkK.js.map
