@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <!-- The page around a world frame. It runs no world itself: each world
-         runs in a frame on its own host, <label>.<frames domain>, where the
-         label is made from the origin the world comes from. A host page
-         names its frames domain here; this one is for a local server, where
-         <label>.localhost reaches the same machine. -->
-    <meta name="webverse-frames-domain" content="localhost" />
+    <!-- The page around a world frame. It runs no world itself: every world
+         runs in a frame at one address on another host, the frame address,
+         which serves the client and nothing else. A host page names its
+         frame address here; this one is for a local server, where
+         frame.localhost reaches the same machine. -->
+    <meta name="webverse-frames-domain" content="straightfour.fivesqd.com" />
     <!-- The world a visitor lands in when a link names none. Any world's
          address; written against this page's own, it is the one in this
          folder. Leave the line out and the page opens on its list. -->
@@ -16,10 +16,10 @@
     <!-- This page is the one a visitor trusts to say where they are, so its
          policy is the narrowest that lets it work: its own script,
          stylesheet, fonts and workers and nobody else's, no code made from
-         text, no compiled code, frames only on frame hosts, and nothing
-         asked of anyone but itself. It converts no model and signs nobody
-         in; the first is a frame's work and the second a service's. A host
-         page lists its own frames domain in frame-src. Pictures in the list
+         text, no compiled code, frames only at the frame address, and
+         nothing asked of anyone but itself. It converts no model and signs
+         nobody in; the first is a frame's work and the second a service's. A
+         host page names its own frame address in frame-src. Pictures in the list
          below load only from hosts named in img-src. The build checks that
          no script this page can load needs more than this
          (tooling/check-outer-bundle.mjs).
@@ -55,7 +55,7 @@
 
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src http://*.localhost:* https://*.localhost:*; form-action 'none'; base-uri 'none'"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://straightfour.fivesqd.com; form-action 'none'; base-uri 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark light" />
@@ -72,7 +72,7 @@
         { "title": "A small example", "url": "worlds/veml40-example/index.veml", "picture": "worlds/veml40-example/picture.jpg" }
       ]
     </script>
-    <script type="module" crossorigin src="./outer-assets/app-qFxrWxF3.js"></script>
+    <script type="module" crossorigin src="./outer-assets/app-CI9Xuc_o.js"></script>
     <link rel="stylesheet" crossorigin href="./outer-assets/app-BvWld0B5.css">
   </head>
   <body>

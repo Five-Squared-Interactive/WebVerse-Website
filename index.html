@@ -1,157 +1,80 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="webverse-world-origins" content="https://worlds.worldhub.me" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- The page around a world frame. It runs no world itself: every world
+         runs in a frame at one address on another host, the frame address,
+         which serves the client and nothing else. A host page names its
+         frame address here; this one is for a local server, where
+         frame.localhost reaches the same machine. -->
+    <meta name="webverse-frames-domain" content="straightfour.fivesqd.com" />
+    <!-- The world a visitor lands in when a link names none. Any world's
+         address; written against this page's own, it is the one in this
+         folder. Leave the line out and the page opens on its list. -->
+    <meta name="webverse-lobby" content="worlds/lobby/index.veml" />
+    <!-- This page is the one a visitor trusts to say where they are, so its
+         policy is the narrowest that lets it work: its own script,
+         stylesheet, fonts and workers and nobody else's, no code made from
+         text, no compiled code, frames only at the frame address, and
+         nothing asked of anyone but itself. It converts no model and signs
+         nobody in; the first is a frame's work and the second a service's. A
+         host page names its own frame address in frame-src. Pictures in the list
+         below load only from hosts named in img-src. The build checks that
+         no script this page can load needs more than this
+         (tooling/check-outer-bundle.mjs).
+
+         A world the visitor made gets a link by being handed, in a form, to
+         a service's own page. This page names no service, so no form may
+         leave it (its form-action is 'none') and it tells nobody where a visitor
+         came from (no-referrer, below). A deployment that names one gives
+         the build a single value, WEBVERSE_HANDOFF=<the service's
+         address>, and the build writes three lines from it
+         (tooling/outer-page.mjs): a webverse-handoff meta beside the
+         frames domain; "https:" and that origin as where a form may go,
+         in place of 'none'; and strict-origin as the referrer policy. The
+         build then checks them, and that nothing else of the policy has
+         widened, and the page checks its own when it starts.
+
+         In this markup a form may then go to any https site, because a
+         visitor can add a service of their own for Get a link, which
+         this page was not built with, and a page cannot widen its own
+         policy from script. It can narrow it, and does: the first
+         statement of its script puts a second policy in this head that
+         lets a form go only to the services named here and the ones this
+         visitor added (src/outer/narrowPolicy.ts). The browser enforces
+         both. The page asks nobody but itself for anything, with a
+         service or without. Scripts, workers, styles and fonts stay this
+         page's own.
+
+         The value may name several services, each with what the menu is
+         to call it: "Harbor=https://a.example/handoff; Other=https://
+         b.example/in". Each gets a meta of its own, with its name in
+         data-name, and its origin in form-action. The first is the one a
+         visitor gets until they choose. -->
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://straightfour.fivesqd.com; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="data:," />
     <title>WebVerse</title>
-    <style>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #101014;
-      }
-      #renderCanvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-        touch-action: none;
-        outline: none;
-      }
-      /* Story 4.1 — instant inline splash (critical CSS; paints before the
-         runtime chunk arrives). The runtime feedback surface ADOPTS this
-         container (same node) for the loading overlay + error card. Themeable
-         via the --webverse-feedback-* custom properties (the default surface
-         is private/swappable — embedders opt out — so the webverse- naming is
-         the allowed implementation-identifier exception, like the log prefix). */
-      #webverse-feedback {
-        position: fixed;
-        inset: 0;
-        z-index: 10; /* below the debug HUD (20) */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        background: var(--webverse-feedback-bg, #101014);
-        color: var(--webverse-feedback-fg, #dfe3ea);
-        font: 14px/1.5 system-ui, sans-serif;
-        text-align: center;
-        pointer-events: none; /* never eat canvas input; buttons re-enable */
-      }
-      #webverse-feedback[data-webverse-feedback-state='hidden'] {
-        display: none;
-      }
-      #webverse-feedback .webverse-feedback-spinner {
-        width: 24px;
-        height: 24px;
-        border: 3px solid rgba(223, 227, 234, 0.25);
-        border-top-color: var(--webverse-feedback-accent, #7aa2ff);
-        border-radius: 50%;
-        animation: webverse-feedback-spin 0.9s linear infinite;
-      }
-      @keyframes webverse-feedback-spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      #webverse-feedback button {
-        pointer-events: auto;
-        font: inherit;
-        color: inherit;
-        background: transparent;
-        border: 1px solid var(--webverse-feedback-fg, #dfe3ea);
-        border-radius: 4px;
-        padding: 6px 16px;
-        cursor: pointer;
-      }
-    </style>
-    <script type="module" crossorigin src="./assets/index-BhV9PnWI.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-hePW80VL.js">
-    <link rel="modulepreload" crossorigin href="./assets/performanceConfigurator-UtxC_Odd.js">
-    <link rel="modulepreload" crossorigin href="./assets/observable.pure-BmPG9gPP.js">
-    <link rel="modulepreload" crossorigin href="./assets/engineStore-BfWggCZa.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.scalar.functions-BoB7CvbQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/typeStore-Cu_sj2zM.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.vector.pure-fvrN3Uzg.js">
-    <link rel="modulepreload" crossorigin href="./assets/shaderStore-D-XQlhUT.js">
-    <link rel="modulepreload" crossorigin href="./assets/vertexColorMixing-CLFsEsyT.js">
-    <link rel="modulepreload" crossorigin href="./assets/sceneUboDeclaration-B5VhSG0v.js">
-    <link rel="modulepreload" crossorigin href="./assets/meshUboDeclaration-BmNu2KU_.js">
-    <link rel="modulepreload" crossorigin href="./assets/defaultUboDeclaration-C53xcSdv.js">
-    <link rel="modulepreload" crossorigin href="./assets/helperFunctions-BXbvU0Ia.js">
-    <link rel="modulepreload" crossorigin href="./assets/mainUVVaryingDeclaration-BBamQlxR.js">
-    <link rel="modulepreload" crossorigin href="./assets/logDepthDeclaration-3gXGtHbI.js">
-    <link rel="modulepreload" crossorigin href="./assets/oitFragment-BYDkS-ga.js">
-    <link rel="modulepreload" crossorigin href="./assets/shadowsFragmentFunctions-CXgXm7dh.js">
-    <link rel="modulepreload" crossorigin href="./assets/lightFragment-CCmNhay_.js">
-    <link rel="modulepreload" crossorigin href="./assets/samplerFragmentDeclaration-3yaLawFX.js">
-    <link rel="modulepreload" crossorigin href="./assets/tools.functions-CqW-SPU8.js">
-    <link rel="modulepreload" crossorigin href="./assets/logger-CuBYPcDK.js">
-    <link rel="modulepreload" crossorigin href="./assets/domManagement-BqltO0ki.js">
-    <link rel="modulepreload" crossorigin href="./assets/devTools-Bh3wKyVb.js">
-    <link rel="modulepreload" crossorigin href="./assets/shaderProcessor-6ig155yw.js">
-    <link rel="modulepreload" crossorigin href="./assets/timingTools-DJ40Zbjg.js">
-    <link rel="modulepreload" crossorigin href="./assets/precisionDate-Uyb-ubD0.js">
-    <link rel="modulepreload" crossorigin href="./assets/effect.pure-CYUuPRVT.js">
-    <link rel="modulepreload" crossorigin href="./assets/internalTexture-BAAzY2db.js">
-    <link rel="modulepreload" crossorigin href="./assets/abstractEngine.pure-BmhhcQK0.js">
-    <link rel="modulepreload" crossorigin href="./assets/thinEngine.pure-AT75eKXw.js">
-    <link rel="modulepreload" crossorigin href="./assets/decorators-C_ra_8EP.js">
-    <link rel="modulepreload" crossorigin href="./assets/smartArray-BRfcgNbX.js">
-    <link rel="modulepreload" crossorigin href="./assets/webRequest-dqz0dHXK.js">
-    <link rel="modulepreload" crossorigin href="./assets/halfFloat-Ce77JD5z.js">
-    <link rel="modulepreload" crossorigin href="./assets/bufferUtils-q0fDaU_r.js">
-    <link rel="modulepreload" crossorigin href="./assets/fileTools.pure-C6eimILT.js">
-    <link rel="modulepreload" crossorigin href="./assets/instantiationTools-1WO2H_H6.js">
-    <link rel="modulepreload" crossorigin href="./assets/guid-BXdVC_j_.js">
-    <link rel="modulepreload" crossorigin href="./assets/tools.pure-B1OBNFID.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.color.pure-HuMj10qI.js">
-    <link rel="modulepreload" crossorigin href="./assets/decorators.serialization-DKfdsw1x.js">
-    <link rel="modulepreload" crossorigin href="./assets/imageProcessingConfiguration.pure-Bsg8B6jZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/uniformBuffer-Bp30X9fY.js">
-    <link rel="modulepreload" crossorigin href="./assets/buffer.pure-B9PujaVE.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.plane-AVigh-My.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.frustum-W9T6XWut.js">
-    <link rel="modulepreload" crossorigin href="./assets/renderingManager-BLBR7SGB.js">
-    <link rel="modulepreload" crossorigin href="./assets/sceneComponent-BJDthpAO.js">
-    <link rel="modulepreload" crossorigin href="./assets/pointerEvents-BaAbMMbu.js">
-    <link rel="modulepreload" crossorigin href="./assets/keyboardEvents-CGYiptFb.js">
-    <link rel="modulepreload" crossorigin href="./assets/perfCounter-CRcs6GOv.js">
-    <link rel="modulepreload" crossorigin href="./assets/lightConstants-DEt5a_Bl.js">
-    <link rel="modulepreload" crossorigin href="./assets/scene.pure-B2KY2W5y.js">
-    <link rel="modulepreload" crossorigin href="./assets/drawWrapper-ejx5f7ki.js">
-    <link rel="modulepreload" crossorigin href="./assets/material.pure-C04uRV7H.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-HclGiUj8.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.size-BHZaDYSv.js">
-    <link rel="modulepreload" crossorigin href="./assets/baseTexture.pure-D6W7skrN.js">
-    <link rel="modulepreload" crossorigin href="./assets/compatibilityOptions-LFsOr3TN.js">
-    <link rel="modulepreload" crossorigin href="./assets/texture.pure-1CFFpn12.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.axis-CZ4XGrud.js">
-    <link rel="modulepreload" crossorigin href="./assets/math.viewport-Cp0w6PSE.js">
-    <link rel="modulepreload" crossorigin href="./assets/abstractEngine.renderPass.pure-84iYTj5m.js">
-    <link rel="modulepreload" crossorigin href="./assets/node-CjDJFNE0.js">
-    <link rel="modulepreload" crossorigin href="./assets/mesh.pure-Cqm_3rXj.js">
-    <link rel="modulepreload" crossorigin href="./assets/sphericalPolynomial.pure-BGQfluqi.js">
-    <link rel="modulepreload" crossorigin href="./assets/effectRenderer.pure-9NGiUN4P.js">
-    <link rel="modulepreload" crossorigin href="./assets/postProcess.pure-BL5YG0qf.js">
-    <link rel="modulepreload" crossorigin href="./assets/abstractEngine.texture.pure-NuknKzFQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/textureLoaderManager-ei1hlyuj.js">
-    <link rel="modulepreload" crossorigin href="./assets/light-DI5LwwnI.js">
+    <!-- The worlds this page offers: a title, an address, and a picture if
+         there is one. Only "url" is required. These are the worlds in this
+         folder, so the page works with no network; a host page lists its
+         own. -->
+    <script type="application/json" id="webverse-worlds">
+      [
+        { "title": "Overlook", "url": "worlds/overlook/index.veml", "picture": "worlds/overlook/picture.jpg" },
+        { "title": "The falls", "url": "worlds/Gullfoss/index.veml", "picture": "worlds/Gullfoss/picture.jpg" },
+        { "title": "A small example", "url": "worlds/veml40-example/index.veml", "picture": "worlds/veml40-example/picture.jpg" }
+      ]
+    </script>
+    <script type="module" crossorigin src="./outer-assets/app-CI9Xuc_o.js"></script>
+    <link rel="stylesheet" crossorigin href="./outer-assets/app-BvWld0B5.css">
   </head>
   <body>
-    <!-- tabindex + focus-on-load: keyboard listeners must not lose to DevTools focus (lessons-learned §8) -->
-    <canvas id="renderCanvas" tabindex="0"></canvas>
-    <!-- Story 4.1 — inline splash: shows BEFORE any JS (no blank-white gap on
-         the self-boot path); the runtime takes over this exact container. -->
-    <div id="webverse-feedback" data-webverse-feedback-state="splash" role="status" aria-live="polite">
-      <div class="webverse-feedback-spinner" aria-hidden="true"></div>
-      <p>Loading&#8230;</p>
-    </div>
   </body>
 </html>
