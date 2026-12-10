@@ -9,6 +9,8 @@
          frame address here; this one is for a local server, where
          frame.localhost reaches the same machine. -->
     <meta name="webverse-frames-domain" content="straightfour.fivesqd.com" />
+    <meta name="webverse-count" content="https://worlds.worldhub.me/count" />
+    <meta name="webverse-sign-in" content="https://worlds.worldhub.me/auth/who" />
     <meta name="webverse-blender" content="https://converter.fivesqd.com/" />
     <meta name="webverse-handoff" content="https://worlds.worldhub.me/handoff" data-name="WorldHub" data-says="Get a link puts this place on WorldHub, where anyone can find it and walk in." data-tick="Tick it and only people you allow on WorldHub can come in." data-terms="https://www.worldhub.me/terms.html" data-privacy="https://www.worldhub.me/privacy.html" />
     <!-- The world a visitor lands in when a link names none. Any world's
@@ -45,9 +47,12 @@
          statement of its script puts a second policy in this head that
          lets a form go only to the services named here and the ones this
          visitor added (src/outer/narrowPolicy.ts). The browser enforces
-         both. The page asks nobody but itself for anything, with a
-         service or without. Scripts, workers, styles and fonts stay this
-         page's own.
+         both. The page asks no service anything, with one or without.
+         Beyond its own files and a world's, the one thing it sends is a
+         count of the worlds opened in it, and only when the build names
+         where counts go (WEBVERSE_COUNT, a webverse-count meta beside the
+         frames domain; src/outer/visitCount.ts). Scripts, workers, styles
+         and fonts stay this page's own.
 
          The value may name several services, each with what the menu is
          to call it: "Harbor=https://a.example/handoff; Other=https://
@@ -68,7 +73,7 @@
          folder, so the page works with no network; a host page lists its
          own. -->
     <script type="application/json" id="webverse-worlds">[{"title":"The city","url":"https://worlds.worldhub.me/w/w_qxjHoD9q4FqE/index.veml"},{"title":"The games room","url":"https://worlds.worldhub.me/w/w_Cp62qBnTbkjo/index.veml"},{"title":"Bring your own","url":"https://worlds.worldhub.me/w/w_pYXKwoI4BvMT/index.veml"}]</script>
-    <script type="module" crossorigin src="./outer-assets/app-DLs1zfzg.js"></script>
+    <script type="module" crossorigin src="./outer-assets/app-BrY4Tomh.js"></script>
     <link rel="stylesheet" crossorigin href="./outer-assets/app-DZtwy05r.css">
   </head>
   <body>
